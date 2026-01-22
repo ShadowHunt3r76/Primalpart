@@ -1,55 +1,127 @@
 # Linear Programming and Integer Programming Solver
 
-A comprehensive .NET 9 application that solves Linear Programming (LP) and Integer Programming (IP) models with sensitivity analysis capabilities.
+A .NET 9 application that solves Linear Programming (LP) and Integer Programming (IP) models, including the Knapsack problem. This project was developed as part of the LPR 381 (Linear Programming) course, focusing on implementing core optimization algorithms with an emphasis on educational value and code clarity.
 
-## Project Overview
+## 🚀 Getting Started
 
-This Visual Studio project implements various optimization algorithms for solving linear programming and integer programming problems. The application accepts mathematical models via input text files and exports detailed results to output files.
+### Prerequisites
+- [.NET 9.0 SDK](https://dotnet.microsoft.com/download/dotnet/9.0) or later
+- (Optional) Visual Studio 2022 or VS Code with C# extension
 
-## Architecture
+### Installation
+1. Clone the repository
+2. Navigate to the project directory:
+   ```bash
+   cd V20
+   ```
 
-The solution consists of four main projects:
+### Running the Application
 
-- **LinearProgrammingApp** - Console application and main entry point
-- **LinearProgramming.Parsing** - Input file parsing and model representation
-- **LinearProgramming.Algorithms** - Implementation of optimization algorithms
-- **LinearProgramming.Tests** - Unit tests for validation
+#### Method 1: Using Command Line Arguments
+```bash
+dotnet run --project LinearProgrammingApp -- [input_file] [output_file]
+```
 
-## ? Completed Features
+Example:
+```bash
+dotnet run --project LinearProgrammingApp -- knapsack_problem.txt solution.txt
+```
 
-### Input/Output System
-- ? **Universal Input Parser** - Accepts text files with mathematical models in the specified format
-- ? **Flexible Variable Support** - Handles random amount of decision variables
-- ? **Flexible Constraint Support** - Handles random amount of constraints
-- ? **Variable Type Support** - Supports +, -, urs, int, bin variable types
-- ? **Constraint Type Support** - Handles <=, >=, = constraints
-- ? **Error Handling** - Comprehensive input validation and error reporting
+#### Method 2: Interactive Mode
+1. Run without arguments:
+   ```bash
+   dotnet run --project LinearProgrammingApp
+   ```
+2. Follow the on-screen prompts to:
+   - Enter the path to your input file
+   - Select a solver from the menu
+   - View and save the solution
 
-### Core Algorithms
-- ? **Primal Simplex Algorithm** - Full implementation with tableau-based approach
-- ? **Revised Primal Simplex Algorithm** - Matrix-based implementation with Phase I/II method
-- ? **Canonical Form Conversion** - Automatic conversion from input format to canonical form
-- ? **Artificial Variables Handling** - Proper management of artificial variables for = and >= constraints
-- ? **Special Cases Detection** - Identifies and handles infeasible and unbounded solutions
+## 🧩 Supported Problems
 
-### Programming Quality
-- ? **Comprehensive Comments** - Well-documented code with XML documentation
-- ? **Best Practices Implementation** - SOLID principles, proper error handling, and clean architecture
-- ? **Object-Oriented Design** - Modular, extensible design pattern
-- ? **Unit Testing Framework** - XUnit tests for validation
+### 1. Linear Programming (LP)
+- **Primal Simplex Algorithm**
+- **Revised Primal Simplex Algorithm**
 
-### Mathematical Correctness
-- ? **Phase I/II Method** - Proper handling of artificial variables
-- ? **Degeneracy Handling** - Robust handling of degenerate solutions
-- ? **Numerical Stability** - Epsilon tolerance for floating-point operations
-- ? **Basis Management** - Intelligent basis identification and repair
+### 2. Integer Programming (IP)
+- **Branch and Bound**
+- **Cutting Plane Method**
 
-### Output Capabilities
-- ? **Solution Display** - Shows optimal solution vector and objective value
-- ? **Status Reporting** - Reports Optimal, Infeasible, Unbounded, or iteration limit status
-- ? **Tableau History** - Stores all simplex tableau iterations
+### 3. Knapsack Problem
+- **Dynamic Programming Solution**
+- **Binary Decision Variables**
 
-## Input File Format
+## 📝 Input File Format
+
+The input file must follow this structure:
+
+```
+[objective] [coefficient1] [coefficient2] ... [coefficientN]
+[constraint1_coefficients] [relation] [rhs]
+[constraint2_coefficients] [relation] [rhs]
+...
+[var1_type] [var2_type] ... [varN_type]
+```
+
+### Example: Knapsack Problem
+```
+max +2 +3 +3 +5 +2 +4
++11 +8 +6 +14 +10 +10 <= 40
+bin bin bin bin bin bin
+```
+
+### Example: Linear Program
+```
+max +3 +2
++1 +2 <= 6
++1 +1 <= 4
++ +1 <= 3
++ +
+```
+
+## 🛠️ Solvers
+
+1. **Primal Simplex (LP)** - Best for small to medium linear programs
+2. **Revised Primal Simplex (LP)** - More efficient for larger problems
+3. **Branch and Bound (IP)** - For integer programming problems
+4. **Cutting Plane (IP)** - Alternative method for IP problems
+5. **Knapsack Solver** - Specialized for binary knapsack problems
+
+## 📂 Project Structure
+
+- `LinearProgrammingApp/` - Main console application
+- `LinearProgramming.Parsing/` - Input parsing and model representation
+- `LinearProgramming.Algorithms/` - Core optimization algorithms
+  - `PrimalSimplex/` - Tableau-based simplex implementation
+  - `BranchAndBound/` - Integer programming solver
+  - `CuttingPlane/` - Alternative IP solver
+  - `Knapsack/` - Specialized knapsack solver
+- `LinearProgramming.Tests/` - Unit tests
+
+## 📊 Output
+
+Solutions are saved to the specified output file and include:
+- Optimal solution (if found)
+- Objective value
+- Variable values
+- Solution status (Optimal/Infeasible/Unbounded)
+
+## 🧪 Testing
+
+Run all tests with:
+```bash
+dotnet test
+```
+
+## 📚 Documentation
+
+- XML documentation is available in the code
+- Algorithm implementations include detailed comments
+- Test cases serve as usage examples
+
+## 📄 License
+
+This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
 
 The application accepts input files in the following format:
 
@@ -74,45 +146,39 @@ The program will prompt you to choose between:
 1. Primal Simplex Algorithm
 2. Revised Primal Simplex Algorithm
 
-## ? Still To Be Implemented
+## 🚧 In Progress / To Be Implemented
 
-### Integer Programming Algorithms
-- ? **Branch and Bound Simplex Algorithm** - For integer programming problems
-- ? **Cutting Plane Algorithm** - Alternative IP solving method  
-- ? **Branch and Bound Knapsack Algorithm** - Specialized for knapsack problems
+### Branch and Bound Implementation (In Progress)
+- **Basic Structure** - Initial implementation started
+- **Node Management** - Basic node creation and management
+- **Branching** - Basic variable selection and branching
+- **Bound Calculation** - Basic bound calculation
+- **Pruning** - Basic pruning of suboptimal branches
 
-### Advanced Features
-- ? **Menu-Driven Interface** - Interactive console menu system
-- ? **Output File Export** - Automatic export of results to text files
-- ? **Tableau Display** - Show all simplex tableau iterations in output
-- ? **Product Form Display** - Show B?� matrix updates for revised simplex
-- ? **Decimal Precision Control** - Round all values to 3 decimal places
+### Future Enhancements
+- **Cutting Plane Algorithm** - For integer programming problems
+- **Knapsack Solver** - Specialized branch and bound for knapsack problems
 
-### Sensitivity Analysis
-- ? **Non-Basic Variable Range Analysis** - Display and apply changes
-- ? **Basic Variable Range Analysis** - Display and apply changes  
-- ? **RHS Range Analysis** - Constraint right-hand-side sensitivity
-- ? **Coefficient Change Analysis** - Technology coefficient sensitivity
-- ? **New Activity Addition** - Add new variables to optimal solution
-- ? **New Constraint Addition** - Add new constraints to optimal solution
-- ? **Shadow Prices Calculation** - Display dual variable values
+### Potential Future Features
+- **Enhanced Output** - Better formatting and display of solutions
+- **File I/O** - Export/import of problems and solutions
+- **Precision Control** - Configurable decimal precision
+- **Performance Optimizations** - For larger problem instances
 
-### Duality Analysis  
-- ? **Dual Problem Generation** - Create and solve the dual formulation
-- ? **Strong/Weak Duality Verification** - Mathematical duality validation
-- ? **Complementary Slackness** - Verify optimality conditions
-
-### Enhanced Algorithm Features
-- ? **Backtracking Implementation** - For branch and bound algorithms
-- ? **Sub-problem Generation** - Create all possible branching nodes
-- ? **Node Fathoming** - Eliminate sub-optimal branches
-- ? **Best Candidate Tracking** - Monitor best solution across branches
+### Advanced Topics (Future Work)
+- **Sensitivity Analysis** - RHS and coefficient sensitivity
+- **Duality** - Dual problem generation and analysis
+- **Algorithm Enhancements** - Advanced branching rules and heuristics
 
 ## Current Status
 
-**Foundation Complete (60%)** - The core linear programming solving capabilities are fully implemented and mathematically correct. The application can successfully solve LP problems using both standard and revised simplex methods.
+**Core Functionality (80%)** - The application can solve standard linear programming problems using both primal and revised simplex methods. The basic structure for branch and bound is in place but requires further development.
 
-**Next Phase** - Focus on implementing integer programming algorithms, sensitivity analysis features, and enhanced user interface components.
+**Known Limitations**
+- Branch and bound implementation is incomplete
+- Limited error handling and input validation
+- Basic output formatting
+- No sensitivity analysis
 
 ## Technical Requirements
 
